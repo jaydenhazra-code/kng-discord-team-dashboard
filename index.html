@@ -1,0 +1,6968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>⭐ Discord Team | Staff Portal</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --yellow: #ffd43b;
+    --yellow2: #ffb800;
+    --gold: #f5c542;
+    --bg: #07080b;
+    --bg2: #0d0f14;
+    --panel: #11141a;
+    --panel2: #151922;
+    --panel3: #1b202a;
+    --border: rgba(255, 212, 59, .18);
+    --text: #f7f7f7;
+    --muted: #9ba2ae;
+    --green: #4ade80;
+    --red: #ff6b6b;
+    --blue: #60a5fa;
+    --purple: #b084ff;
+    --shadow: 0 25px 80px rgba(0,0,0,.55);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 10% 0%,
+            rgba(255, 205, 40, .16),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255, 160, 0, .08),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #050608,
+            #0b0d12 45%,
+            #06070a
+        );
+
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================
+   BACKGROUND EFFECTS
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.015) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.015) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent
+        );
+
+    z-index: -2;
+}
+
+.glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 207, 50, .06);
+
+    filter: blur(80px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.glow.one {
+    top: -180px;
+    left: -150px;
+}
+
+.glow.two {
+    bottom: -200px;
+    right: -150px;
+}
+
+/* =========================================================
+   ACCESS SCREEN
+========================================================= */
+
+.access-wrapper {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+.access-card {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 42px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,23,30,.97),
+            rgba(9,11,15,.97)
+        );
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.access-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--yellow),
+            var(--yellow2),
+            transparent
+        );
+}
+
+.brand-logo {
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 26px;
+
+    font-size: 46px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff09a,
+            #ffd43b 45%,
+            #ffad00
+        );
+
+    box-shadow:
+        0 15px 50px rgba(255,190,0,.22);
+
+    color: #211900;
+}
+
+.access-title {
+    text-align: center;
+}
+
+.access-title .eyebrow {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.access-title h1 {
+    margin-top: 10px;
+    font-size: clamp(30px, 5vw, 46px);
+    letter-spacing: -1px;
+}
+
+.access-title p {
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.access-form {
+    margin-top: 30px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #e9ebef;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.input,
+.select,
+.textarea {
+    width: 100%;
+
+    border: 1px solid #2b303a;
+
+    background: #080a0e;
+
+    color: white;
+
+    border-radius: 14px;
+
+    padding: 15px 16px;
+
+    outline: none;
+
+    transition: .2s;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+    border-color: var(--yellow);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(255,212,59,.08);
+}
+
+.textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+    border: none;
+
+    border-radius: 13px;
+
+    padding: 14px 18px;
+
+    font-weight: 800;
+
+    transition:
+        transform .18s,
+        box-shadow .18s,
+        background .18s;
+}
+
+.primary-btn {
+    color: #211900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff09a,
+            #ffd43b,
+            #ffae00
+        );
+
+    box-shadow:
+        0 12px 30px rgba(255,190,0,.14);
+}
+
+.secondary-btn {
+    color: white;
+
+    background: #1a1e26;
+
+    border: 1px solid #303642;
+}
+
+.danger-btn {
+    color: white;
+
+    background: #4a1f24;
+
+    border: 1px solid #74343c;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.danger-btn:hover {
+    transform: translateY(-2px);
+}
+
+.full-btn {
+    width: 100%;
+}
+
+.access-admin {
+    margin-top: 22px;
+
+    text-align: center;
+}
+
+.access-admin button {
+    background: none;
+    border: none;
+
+    color: #777e8a;
+
+    font-size: 13px;
+
+    text-decoration: underline;
+}
+
+.access-admin button:hover {
+    color: var(--yellow);
+}
+
+.message {
+    margin-top: 16px;
+
+    padding: 13px 15px;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.success {
+    color: #b5f7c9;
+    background: rgba(74,222,128,.08);
+    border: 1px solid rgba(74,222,128,.25);
+}
+
+.message.error {
+    color: #ffc1c1;
+    background: rgba(255,107,107,.08);
+    border: 1px solid rgba(255,107,107,.25);
+}
+
+.message.info {
+    color: #c9ddff;
+    background: rgba(96,165,250,.08);
+    border: 1px solid rgba(96,165,250,.25);
+}
+
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
+
+.simple-screen {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.simple-card {
+    width: 100%;
+    max-width: 520px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    padding: 35px;
+
+    box-shadow: var(--shadow);
+}
+
+.simple-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.simple-header .mini-logo {
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg,#ffe77a,#ffb700);
+
+    border-radius: 20px;
+
+    font-size: 35px;
+}
+
+.simple-header h1 {
+    font-size: 29px;
+}
+
+.simple-header p {
+    color: var(--muted);
+    margin-top: 9px;
+}
+
+/* =========================================================
+   APPLICATION
+========================================================= */
+
+.app {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 275px;
+
+    padding: 22px 16px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #10131a,
+            #090b0f
+        );
+
+    border-right: 1px solid rgba(255,255,255,.07);
+
+    z-index: 100;
+
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 10px 22px;
+
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.sidebar-logo {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg,#ffe87a,#ffb400);
+
+    color: #211900;
+
+    font-size: 24px;
+}
+
+.sidebar-brand h2 {
+    font-size: 17px;
+}
+
+.sidebar-brand span {
+    display: block;
+
+    color: #777e8b;
+
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+.nav-section {
+    margin-top: 25px;
+}
+
+.nav-title {
+    color: #686f7c;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    padding: 0 10px 9px;
+}
+
+.nav-btn {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #aeb4bf;
+
+    padding: 12px 13px;
+
+    border-radius: 12px;
+
+    margin-bottom: 5px;
+
+    text-align: left;
+
+    transition: .18s;
+}
+
+.nav-btn:hover {
+    color: white;
+
+    background: rgba(255,255,255,.05);
+
+    transform: translateX(2px);
+}
+
+.nav-btn.active {
+    color: #1f1800;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe77b,
+            #ffc400
+        );
+
+    box-shadow:
+        0 8px 25px rgba(255,190,0,.12);
+}
+
+.nav-icon {
+    width: 27px;
+
+    text-align: center;
+
+    font-size: 17px;
+}
+
+.nav-label {
+    flex: 1;
+}
+
+.nav-badge {
+    min-width: 21px;
+    height: 21px;
+
+    padding: 0 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 999px;
+
+    background: #4a1f24;
+
+    color: #ffb5b5;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.sidebar-footer {
+    margin-top: 25px;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background: rgba(255,212,59,.04);
+
+    border: 1px solid rgba(255,212,59,.1);
+}
+
+.sidebar-footer strong {
+    color: var(--yellow);
+
+    font-size: 12px;
+}
+
+.sidebar-footer p {
+    margin-top: 6px;
+
+    color: #727986;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.main {
+    margin-left: 275px;
+
+    min-height: 100vh;
+
+    padding: 25px;
+}
+
+.topbar {
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 0 4px 22px;
+
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.topbar-left h1 {
+    font-size: 25px;
+}
+
+.topbar-left p {
+    color: #777f8c;
+
+    margin-top: 5px;
+
+    font-size: 13px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    border-radius: 999px;
+
+    background: rgba(74,222,128,.07);
+
+    border: 1px solid rgba(74,222,128,.16);
+
+    color: #9cf2b5;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow: 0 0 12px var(--green);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+    display: none;
+
+    animation: fadePage .25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadePage {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    margin-top: 25px;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(255,212,59,.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #151922,
+            #0e1117
+        );
+
+    border: 1px solid var(--border);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "⭐";
+
+    position: absolute;
+
+    right: 30px;
+    bottom: -35px;
+
+    font-size: 150px;
+
+    opacity: .035;
+
+    transform: rotate(-10deg);
+}
+
+.hero small {
+    color: var(--yellow);
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.hero h2 {
+    margin-top: 9px;
+
+    font-size: clamp(25px,4vw,38px);
+}
+
+.hero p {
+    max-width: 750px;
+
+    color: #a3a9b4;
+
+    line-height: 1.7;
+
+    margin-top: 10px;
+}
+
+.hero-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 15px;
+
+    margin-top: 18px;
+}
+
+.card {
+    background:
+        linear-gradient(
+            145deg,
+            #141820,
+            #0e1117
+        );
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    border-radius: 19px;
+
+    padding: 21px;
+
+    transition:
+        transform .2s,
+        border .2s,
+        box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(255,212,59,.2);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.25);
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: rgba(255,212,59,.08);
+
+    font-size: 21px;
+
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 16px;
+}
+
+.card p {
+    color: #858d99;
+
+    line-height: 1.6;
+
+    font-size: 13px;
+
+    margin-top: 7px;
+}
+
+.stat {
+    font-size: 28px;
+
+    color: var(--yellow);
+
+    font-weight: 900;
+
+    margin-top: 5px;
+}
+
+.section-title {
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    gap: 20px;
+}
+
+.section-title h2 {
+    font-size: 21px;
+}
+
+.section-title p {
+    color: #747b88;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+/* =========================================================
+   QUICK ACTIONS
+========================================================= */
+
+.quick-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+.quick-btn {
+    min-height: 100px;
+
+    padding: 18px;
+
+    text-align: left;
+
+    border-radius: 17px;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    background: #12151c;
+
+    color: white;
+
+    transition: .2s;
+}
+
+.quick-btn:hover {
+    border-color: rgba(255,212,59,.28);
+
+    background: #171b23;
+
+    transform: translateY(-3px);
+}
+
+.quick-btn .q-icon {
+    font-size: 25px;
+}
+
+.quick-btn strong {
+    display: block;
+
+    margin-top: 10px;
+}
+
+.quick-btn span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #777f8b;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+.faq-list {
+    margin-top: 18px;
+}
+
+.faq-item {
+    margin-bottom: 10px;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    background: #10131a;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 18px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    text-align: left;
+
+    font-weight: 800;
+}
+
+.faq-question span:last-child {
+    color: var(--yellow);
+
+    font-size: 20px;
+}
+
+.faq-answer {
+    display: none;
+
+    padding: 0 18px 19px;
+
+    color: #929aa7;
+
+    line-height: 1.7;
+
+    font-size: 13px;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+.faq-item.open .faq-question {
+    color: var(--yellow);
+}
+
+/* =========================================================
+   RANKS
+========================================================= */
+
+.rank-card {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.rank-tag {
+    display: inline-flex;
+
+    padding: 6px 9px;
+
+    border-radius: 8px;
+
+    background: rgba(255,212,59,.08);
+
+    color: var(--yellow);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+.rank-card h3 {
+    margin-top: 13px;
+}
+
+.rank-card ul {
+    list-style: none;
+
+    margin-top: 13px;
+}
+
+.rank-card li {
+    color: #929aa6;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    padding: 5px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,.035);
+}
+
+.rank-card li::before {
+    content: "✓";
+
+    color: var(--yellow);
+
+    margin-right: 7px;
+}
+
+/* =========================================================
+   LOGS
+========================================================= */
+
+.log-list {
+    margin-top: 18px;
+}
+
+.log-entry {
+    display: grid;
+
+    grid-template-columns:
+        auto 1fr auto;
+
+    gap: 15px;
+
+    align-items: start;
+
+    padding: 17px;
+
+    margin-bottom: 9px;
+
+    background: #10131a;
+
+    border: 1px solid rgba(255,255,255,.06);
+
+    border-radius: 15px;
+}
+
+.log-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(255,212,59,.07);
+}
+
+.log-entry h4 {
+    font-size: 13px;
+}
+
+.log-entry p {
+    margin-top: 4px;
+
+    color: #7f8793;
+
+    font-size: 11px;
+}
+
+.log-time {
+    color: #656c78;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrap {
+    overflow-x: auto;
+
+    margin-top: 18px;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 700px;
+}
+
+th,
+td {
+    text-align: left;
+
+    padding: 14px;
+
+    border-bottom: 1px solid rgba(255,255,255,.06);
+
+    font-size: 12px;
+}
+
+th {
+    color: var(--yellow);
+
+    background: #151922;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    font-size: 10px;
+}
+
+td {
+    color: #a2a9b5;
+}
+
+/* =========================================================
+   COMMANDS
+========================================================= */
+
+.command-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+
+    gap: 14px;
+
+    margin-top: 18px;
+}
+
+.command-card {
+    padding: 20px;
+
+    background: #10131a;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    border-radius: 17px;
+}
+
+.command-code {
+    display: inline-block;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    background: #080a0e;
+
+    color: var(--yellow);
+
+    font-family: monospace;
+
+    font-weight: bold;
+}
+
+.command-card h3 {
+    margin-top: 13px;
+
+    font-size: 15px;
+}
+
+.command-card p {
+    margin-top: 6px;
+
+    color: #818995;
+
+    line-height: 1.6;
+
+    font-size: 12px;
+}
+
+.command-rank {
+    display: inline-block;
+
+    margin-top: 13px;
+
+    color: #777f8a;
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   SUPPORT
+========================================================= */
+
+.support-hero {
+    margin-top: 20px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(96,165,250,.08),
+            rgba(255,212,59,.05)
+        );
+
+    border: 1px solid rgba(96,165,250,.15);
+}
+
+.support-hero h2 {
+    font-size: 24px;
+}
+
+.support-hero p {
+    margin-top: 7px;
+
+    color: #8e96a3;
+
+    line-height: 1.6;
+}
+
+.support-status {
+    margin-top: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #9debb4;
+
+    font-size: 12px;
+}
+
+.ticket-card {
+    padding: 18px;
+
+    border-radius: 15px;
+
+    background: #10131a;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    margin-top: 10px;
+}
+
+.ticket-head {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.ticket-head strong {
+    font-size: 13px;
+}
+
+.ticket-status {
+    padding: 5px 8px;
+
+    border-radius: 7px;
+
+    background: rgba(255,212,59,.08);
+
+    color: var(--yellow);
+
+    font-size: 9px;
+
+    font-weight: 900;
+}
+
+.ticket-card p {
+    color: #7f8793;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    margin-top: 8px;
+}
+
+.chat-box {
+    margin-top: 18px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    background: #0c0f14;
+
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 350px;
+
+    overflow-y: auto;
+
+    padding: 18px;
+}
+
+.chat-message {
+    max-width: 80%;
+
+    margin-bottom: 12px;
+
+    padding: 12px 14px;
+
+    border-radius: 13px;
+
+    background: #171b23;
+}
+
+.chat-message.mine {
+    margin-left: auto;
+
+    background:
+        rgba(255,212,59,.11);
+
+    border: 1px solid rgba(255,212,59,.12);
+}
+
+.chat-message strong {
+    display: block;
+
+    color: var(--yellow);
+
+    font-size: 10px;
+
+    margin-bottom: 5px;
+}
+
+.chat-message p {
+    color: #c2c7cf;
+
+    line-height: 1.5;
+
+    font-size: 12px;
+}
+
+.chat-input {
+    display: flex;
+
+    gap: 9px;
+
+    padding: 12px;
+
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+/* =========================================================
+   MENTORING
+========================================================= */
+
+.form-card {
+    margin-top: 18px;
+
+    padding: 23px;
+
+    border-radius: 20px;
+
+    background: #10131a;
+
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0,1fr)
+        );
+
+    gap: 15px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.team-option {
+    padding: 13px;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    border-radius: 12px;
+
+    background: #0b0e13;
+
+    color: #b8bec8;
+
+    cursor: pointer;
+
+    transition: .15s;
+}
+
+.team-option:hover {
+    border-color: rgba(255,212,59,.25);
+}
+
+.team-option.selected {
+    border-color: var(--yellow);
+
+    background: rgba(255,212,59,.07);
+
+    color: var(--yellow);
+}
+
+/* =========================================================
+   ANNOUNCEMENTS
+========================================================= */
+
+.announcement {
+    display: flex;
+
+    gap: 15px;
+
+    padding: 19px;
+
+    margin-top: 10px;
+
+    border-radius: 16px;
+
+    background: #10131a;
+
+    border: 1px solid rgba(255,255,255,.06);
+}
+
+.announcement-icon {
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(255,212,59,.08);
+}
+
+.announcement h3 {
+    font-size: 14px;
+}
+
+.announcement p {
+    margin-top: 5px;
+
+    color: #858d99;
+
+    line-height: 1.6;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+    margin-top: 18px;
+
+    position: relative;
+}
+
+.search-box input {
+    padding-left: 43px;
+}
+
+.search-icon {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #737b88;
+}
+
+/* =========================================================
+   ADMIN
+========================================================= */
+
+.admin-warning {
+    padding: 18px;
+
+    border-radius: 16px;
+
+    background: rgba(255,107,107,.05);
+
+    border: 1px solid rgba(255,107,107,.15);
+
+    color: #ffb5b5;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    margin-top: 18px;
+}
+
+.generated-key {
+    margin-top: 18px;
+
+    padding: 19px;
+
+    background: #080a0e;
+
+    border: 1px dashed rgba(255,212,59,.3);
+
+    border-radius: 15px;
+
+    color: var(--yellow);
+
+    font-family: monospace;
+
+    font-size: 14px;
+
+    word-break: break-all;
+}
+
+.admin-actions {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+.admin-actions > * {
+    flex: 1;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 1000;
+
+    min-width: 270px;
+
+    max-width: 400px;
+
+    padding: 15px 17px;
+
+    border-radius: 14px;
+
+    background: #171b23;
+
+    border: 1px solid rgba(255,212,59,.2);
+
+    box-shadow: var(--shadow);
+
+    transform:
+        translateY(30px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: .25s;
+}
+
+.toast.show {
+    transform: translateY(0);
+
+    opacity: 1;
+}
+
+.toast strong {
+    display: block;
+
+    color: var(--yellow);
+
+    font-size: 12px;
+}
+
+.toast p {
+    margin-top: 4px;
+
+    color: #929aa7;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.site-footer {
+    margin-top: 40px;
+
+    padding: 25px 0;
+
+    border-top: 1px solid rgba(255,255,255,.06);
+
+    color: #626a76;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.site-footer strong {
+    color: #aab0ba;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+
+        transition: transform .25s;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+
+        padding: 18px;
+    }
+
+    .mobile-menu {
+        display: inline-flex;
+
+        width: 42px;
+        height: 42px;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 12px;
+
+        border: 1px solid #2d333d;
+
+        background: #151922;
+
+        color: white;
+
+        font-size: 19px;
+    }
+
+    .topbar {
+        padding-bottom: 16px;
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .access-card {
+        padding: 25px 20px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .topbar-right .status-pill {
+        display: none;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full {
+        grid-column: auto;
+    }
+
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .log-entry {
+        grid-template-columns:
+            auto 1fr;
+    }
+
+    .log-time {
+        grid-column: 2;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions button {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--yellow);
+
+    outline-offset: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+
+<!-- =======================================================
+     ACCESS SCREEN
+======================================================= -->
+
+<section id="accessScreen" class="access-wrapper">
+
+    <div class="access-card">
+
+        <div class="brand-logo">
+            ⭐
+        </div>
+
+        <div class="access-title">
+
+            <div class="eyebrow">
+                Discord Team
+            </div>
+
+            <h1>
+                Staff Portal
+            </h1>
+
+            <p>
+                Welcome to the official Discord Team staff portal.
+                Enter your details and access key to continue.
+            </p>
+
+        </div>
+
+
+        <div class="access-form">
+
+            <div class="field">
+
+                <label>
+                    Your Name
+                </label>
+
+                <input
+                    id="playerName"
+                    class="input"
+                    maxlength="30"
+                    placeholder="Enter your name"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Your Rank
+                </label>
+
+                <select
+                    id="rankSelect"
+                    class="select"
+                >
+
+                    <option value="">
+                        Select your rank
+                    </option>
+
+                    <option value="ADM">
+                        ADM
+                    </option>
+
+                    <option value="AUX">
+                        AUX
+                    </option>
+
+                    <option value="LD">
+                        LD
+                    </option>
+
+                    <option value="SUB.LD">
+                        SUB.LD
+                    </option>
+
+                    <option value="MEMBER">
+                        MEMBER
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Access Key
+                </label>
+
+                <input
+                    id="accessKey"
+                    class="input"
+                    placeholder="DISCORD-XXXXXXXXXXXXX-XXXXXXXXXX-XXXXXXXXXX"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <button
+                class="primary-btn full-btn"
+                onclick="unlockWebsite()"
+            >
+                ⭐ Unlock Staff Portal
+            </button>
+
+
+            <div
+                id="accessMessage"
+                class="message hidden"
+            ></div>
+
+        </div>
+
+
+        <div class="access-admin">
+
+            <button onclick="openAdminLogin()">
+                Administration Key Generator
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     ADMIN LOGIN
+======================================================= -->
+
+<section
+    id="adminLoginScreen"
+    class="simple-screen hidden"
+>
+
+    <div class="simple-card">
+
+        <div class="simple-header">
+
+            <div class="mini-logo">
+                🔐
+            </div>
+
+            <h1>
+                Administration
+            </h1>
+
+            <p>
+                Restricted area. Administrator access only.
+            </p>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Administrator Password
+            </label>
+
+            <input
+                id="adminPassword"
+                class="input"
+                type="password"
+                placeholder="Enter administrator password"
+                onkeydown="
+                    if(event.key === 'Enter') adminLogin();
+                "
+            >
+
+        </div>
+
+
+        <button
+            class="primary-btn full-btn"
+            onclick="adminLogin()"
+        >
+            🔐 Sign In
+        </button>
+
+
+        <div
+            id="adminLoginMessage"
+            class="message hidden"
+        ></div>
+
+
+        <button
+            class="secondary-btn full-btn"
+            style="margin-top:10px"
+            onclick="backToAccess()"
+        >
+            ← Back to Staff Login
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     ADMIN GENERATOR
+======================================================= -->
+
+<section
+    id="adminGeneratorScreen"
+    class="simple-screen hidden"
+>
+
+    <div class="simple-card">
+
+        <div class="simple-header">
+
+            <div class="mini-logo">
+                🔑
+            </div>
+
+            <h1>
+                Key Generator
+            </h1>
+
+            <p>
+                Generate access keys for staff members.
+            </p>
+
+        </div>
+
+
+        <div class="admin-warning">
+
+            🔒 <strong>Administrator Area</strong><br><br>
+
+            This area is only available to administrators.
+            Generated keys are stored in this browser.
+
+        </div>
+
+
+        <div
+            id="generatedKey"
+            class="generated-key"
+        >
+            No key generated yet.
+        </div>
+
+
+        <div class="admin-actions">
+
+            <button
+                class="primary-btn"
+                onclick="generateKey()"
+            >
+                ✨ Generate Key
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="copyKey()"
+            >
+                📋 Copy
+            </button>
+
+        </div>
+
+
+        <div
+            id="keyMessage"
+            class="message hidden"
+        ></div>
+
+
+        <button
+            class="secondary-btn full-btn"
+            style="margin-top:15px"
+            onclick="exitAdmin()"
+        >
+            ← Return to Login
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     MAIN APPLICATION
+======================================================= -->
+
+<div
+    id="application"
+    class="app hidden"
+>
+
+
+    <!-- SIDEBAR -->
+
+    <aside
+        id="sidebar"
+        class="sidebar"
+    >
+
+        <div class="sidebar-brand">
+
+            <div class="sidebar-logo">
+                ⭐
+            </div>
+
+            <div>
+
+                <h2>
+                    Discord Team
+                </h2>
+
+                <span id="sidebarRank">
+                    Staff Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN -->
+
+        <div class="nav-section">
+
+            <div class="nav-title">
+                Workspace
+            </div>
+
+            <button
+                class="nav-btn active"
+                data-page="dashboard"
+                onclick="navigate('dashboard')"
+            >
+
+                <span class="nav-icon">🏠</span>
+
+                <span class="nav-label">
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="announcements"
+                onclick="navigate('announcements')"
+            >
+
+                <span class="nav-icon">📢</span>
+
+                <span class="nav-label">
+                    Announcements
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="faq"
+                onclick="navigate('faq')"
+            >
+
+                <span class="nav-icon">❓</span>
+
+                <span class="nav-label">
+                    FAQ & Help
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="ranks"
+                onclick="navigate('ranks')"
+            >
+
+                <span class="nav-icon">🏆</span>
+
+                <span class="nav-label">
+                    Ranks
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="commands"
+                onclick="navigate('commands')"
+            >
+
+                <span class="nav-icon">⚡</span>
+
+                <span class="nav-label">
+                    Commands
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="regulations"
+                onclick="navigate('regulations')"
+            >
+
+                <span class="nav-icon">📜</span>
+
+                <span class="nav-label">
+                    Regulations
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- STAFF -->
+
+        <div class="nav-section">
+
+            <div class="nav-title">
+                Staff Tools
+            </div>
+
+
+            <button
+                class="nav-btn"
+                data-page="logs"
+                onclick="navigate('logs')"
+            >
+
+                <span class="nav-icon">📋</span>
+
+                <span class="nav-label">
+                    Logs
+                </span>
+
+            </button>
+
+
+            <button
+                id="mentoringNav"
+                class="nav-btn hidden"
+                data-page="mentoring"
+                onclick="navigate('mentoring')"
+            >
+
+                <span class="nav-icon">🎓</span>
+
+                <span class="nav-label">
+                    Mentoring Log
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="support"
+                onclick="navigate('support')"
+            >
+
+                <span class="nav-icon">🛟</span>
+
+                <span class="nav-label">
+                    Need Help
+                </span>
+
+                <span
+                    id="supportBadge"
+                    class="nav-badge hidden"
+                >
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- ADMIN ONLY -->
+
+        <div
+            id="adminNavigation"
+            class="nav-section hidden"
+        >
+
+            <div class="nav-title">
+                Administration
+            </div>
+
+
+            <button
+                class="nav-btn"
+                data-page="admin"
+                onclick="navigate('admin')"
+            >
+
+                <span class="nav-icon">👑</span>
+
+                <span class="nav-label">
+                    Admin Menu
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="tickets"
+                onclick="navigate('tickets')"
+            >
+
+                <span class="nav-icon">🎫</span>
+
+                <span class="nav-label">
+                    Tickets
+                </span>
+
+                <span
+                    id="ticketBadge"
+                    class="nav-badge hidden"
+                >
+                    0
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-btn"
+                data-page="allLogs"
+                onclick="navigate('allLogs')"
+            >
+
+                <span class="nav-icon">🗃️</span>
+
+                <span class="nav-label">
+                    All Logs
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <strong>
+                Staff Portal
+            </strong>
+
+            <p>
+                Work together, help people,
+                follow the chain of command,
+                and keep everything organised.
+            </p>
+
+        </div>
+
+
+        <button
+            class="nav-btn"
+            style="margin-top:15px"
+            onclick="logout()"
+        >
+
+            <span class="nav-icon">
+                🚪
+            </span>
+
+            <span class="nav-label">
+                Log Out
+            </span>
+
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu"
+                    onclick="toggleSidebar()"
+                >
+                    ☰
+                </button>
+
+                <div>
+
+                    <h1 id="topbarTitle">
+                        Dashboard
+                    </h1>
+
+                    <p id="topbarSubtitle">
+                        Welcome to the Discord Team staff portal.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="status-pill">
+
+                    <span class="status-dot"></span>
+
+                    Portal Online
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section
+            id="page-dashboard"
+            class="page active"
+        >
+
+            <div class="hero">
+
+                <small>
+                    ⭐ Discord Team
+                </small>
+
+                <h2 id="welcomeTitle">
+                    Welcome to the Staff Portal
+                </h2>
+
+                <p id="welcomeDescription">
+                    Your central place for information,
+                    staff tools, support, commands,
+                    regulations and team resources.
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary-btn"
+                        onclick="navigate('faq')"
+                    >
+                        ❓ Open Help Centre
+                    </button>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="navigate('support')"
+                    >
+                        🛟 Need Help?
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        Your Rank
+                    </h3>
+
+                    <div
+                        id="dashboardRank"
+                        class="stat"
+                    >
+                        —
+                    </div>
+
+                    <p>
+                        Your current staff permissions
+                        and available tools.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        Team Logs
+                    </h3>
+
+                    <div
+                        id="dashboardLogs"
+                        class="stat"
+                    >
+                        0
+                    </div>
+
+                    <p>
+                        Logs recorded through this portal.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🎫
+                    </div>
+
+                    <h3>
+                        Support
+                    </h3>
+
+                    <div
+                        id="dashboardTickets"
+                        class="stat"
+                    >
+                        0
+                    </div>
+
+                    <p>
+                        Your support requests.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🟢
+                    </div>
+
+                    <h3>
+                        Portal Status
+                    </h3>
+
+                    <div
+                        class="stat"
+                        style="font-size:20px"
+                    >
+                        ONLINE
+                    </div>
+
+                    <p>
+                        Everything is ready to help you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        Quick Actions
+                    </h2>
+
+                    <p>
+                        Jump straight to the tools you need.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+                <button
+                    class="quick-btn"
+                    onclick="navigate('faq')"
+                >
+
+                    <div class="q-icon">
+                        📚
+                    </div>
+
+                    <strong>
+                        Staff FAQ
+                    </strong>
+
+                    <span>
+                        Find answers quickly
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="navigate('commands')"
+                >
+
+                    <div class="q-icon">
+                        ⚡
+                    </div>
+
+                    <strong>
+                        Commands
+                    </strong>
+
+                    <span>
+                        View available commands
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="navigate('ranks')"
+                >
+
+                    <div class="q-icon">
+                        🏆
+                    </div>
+
+                    <strong>
+                        Rank Dashboard
+                    </strong>
+
+                    <span>
+                        Understand responsibilities
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="navigate('logs')"
+                >
+
+                    <div class="q-icon">
+                        📋
+                    </div>
+
+                    <strong>
+                        Logs
+                    </strong>
+
+                    <span>
+                        View your available logs
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="navigate('support')"
+                >
+
+                    <div class="q-icon">
+                        🛟
+                    </div>
+
+                    <strong>
+                        Need Help?
+                    </strong>
+
+                    <span>
+                        Contact staff support
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="navigate('regulations')"
+                >
+
+                    <div class="q-icon">
+                        📜
+                    </div>
+
+                    <strong>
+                        Regulations
+                    </strong>
+
+                    <span>
+                        Read the team standards
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        Staff Reminder
+                    </h2>
+
+                    <p>
+                        A few things that keep the team strong.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Help Each Other
+                    </h3>
+
+                    <p>
+                        If another staff member is unsure about
+                        something, guide them rather than leaving
+                        them without an answer.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Keep Learning
+                    </h3>
+
+                    <p>
+                        Use the FAQ, regulations, commands and
+                        rank information whenever you need
+                        clarification.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Log Correctly
+                    </h3>
+
+                    <p>
+                        Accurate logs help the team stay organised
+                        and allow management to understand what
+                        has happened.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ANNOUNCEMENTS
+        ================================================== -->
+
+        <section
+            id="page-announcements"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    📢 Team Information
+                </small>
+
+                <h2>
+                    Announcements
+                </h2>
+
+                <p>
+                    Important information and reminders
+                    for everyone working within the team.
+                </p>
+
+            </div>
+
+
+            <div class="announcement">
+
+                <div class="announcement-icon">
+                    ⭐
+                </div>
+
+                <div>
+
+                    <h3>
+                        Welcome to the Discord Team Portal
+                    </h3>
+
+                    <p>
+                        This portal is designed to make your
+                        staff experience easier. Use the resources
+                        available to you and don't be afraid to
+                        ask for help.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="announcement">
+
+                <div class="announcement-icon">
+                    📝
+                </div>
+
+                <div>
+
+                    <h3>
+                        Keep Your Logs Accurate
+                    </h3>
+
+                    <p>
+                        Punishments, bans, verbal warnings and
+                        other important staff actions should be
+                        recorded correctly.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="announcement">
+
+                <div class="announcement-icon">
+                    🤝
+                </div>
+
+                <div>
+
+                    <h3>
+                        Support Your Team
+                    </h3>
+
+                    <p>
+                        Staff work best when everyone communicates,
+                        shares knowledge and helps one another.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="announcement">
+
+                <div class="announcement-icon">
+                    🛟
+                </div>
+
+                <div>
+
+                    <h3>
+                        Need Help?
+                    </h3>
+
+                    <p>
+                        Open the Need Help section and create
+                        a support ticket whenever you need
+                        assistance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FAQ
+        ================================================== -->
+
+        <section
+            id="page-faq"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    ❓ Help Centre
+                </small>
+
+                <h2>
+                    Frequently Asked Questions
+                </h2>
+
+                <p>
+                    Everything you need to understand the team,
+                    your responsibilities and how the portal works.
+                </p>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔎
+                </span>
+
+                <input
+                    id="faqSearch"
+                    class="input"
+                    placeholder="Search the FAQ..."
+                    oninput="searchFAQ()"
+                >
+
+            </div>
+
+
+            <div
+                id="faqList"
+                class="faq-list"
+            >
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What do we do?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        The Discord Team helps maintain,
+                        organise and support staff operations.
+                        Team members assist users, answer
+                        questions, support other staff and
+                        ensure important actions are logged
+                        correctly.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What ranks do we have?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        The main ranks are ADM, AUX, LD,
+                        SUB.LD and MEMBER. Each rank has
+                        different responsibilities and
+                        permissions.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What should I do if I don't know an answer?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Don't guess. Ask a higher-ranking
+                        staff member for help, use the portal
+                        resources, or open a support ticket.
+                        Asking questions is encouraged.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What should be logged?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Important staff actions should be
+                        documented correctly, including
+                        punishments, bans, verbal warnings
+                        and other relevant situations.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            Who can see all logs?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        AUX and ADM have access to the
+                        broader team log area. ADM has the
+                        highest administrative visibility.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            Who can create mentoring logs?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        SUB.LD and higher ranks can use the
+                        mentoring log section.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            Who can help with support tickets?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        AUX and ADM can manage support requests
+                        and help staff members with questions.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What if I make a mistake in a log?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Contact a higher-ranking member of staff
+                        and explain what happened. Accuracy is
+                        more important than pretending a mistake
+                        did not happen.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            How should staff communicate?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Be respectful, clear and helpful.
+                        Avoid unnecessary arguments and use
+                        the chain of command when a situation
+                        needs escalation.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What is the chain of command?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        The chain of command helps questions
+                        and problems reach the correct person.
+                        If you cannot resolve something, ask
+                        the next appropriate rank rather than
+                        attempting something outside your
+                        responsibilities.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span>
+                            What is the goal of the team?
+                        </span>
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        Our goal is to have knowledgeable,
+                        helpful and organised staff who can
+                        support people properly and work
+                        together as a team.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RANKS
+        ================================================== -->
+
+        <section
+            id="page-ranks"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    🏆 Rank Structure
+                </small>
+
+                <h2>
+                    Staff Rank Dashboard
+                </h2>
+
+                <p>
+                    Understand what each rank does and how
+                    responsibilities increase throughout the
+                    chain of command.
+                </p>
+
+            </div>
+
+
+            <div class="grid">
+
+
+                <div class="card rank-card">
+
+                    <span class="rank-tag">
+                        MEMBER
+                    </span>
+
+                    <h3>
+                        Discord Team Members
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Take responsibility for ensuring
+                            staff are logging items correctly.
+                        </li>
+
+                        <li>
+                            Help with punishments, bans and
+                            verbal warnings.
+                        </li>
+
+                        <li>
+                            Participate in Flash Giveaways.
+                        </li>
+
+                        <li>
+                            Help people in Waiting Support.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card rank-card">
+
+                    <span class="rank-tag">
+                        SUB.LD
+                    </span>
+
+                    <h3>
+                        Sub Leadership
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Help Discord Team members when
+                            they are @added.
+                        </li>
+
+                        <li>
+                            Take over situations when members
+                            need additional assistance.
+                        </li>
+
+                        <li>
+                            Help ensure logs are completed.
+                        </li>
+
+                        <li>
+                            Flash Giveaways and Waiting Support.
+                        </li>
+
+                        <li>
+                            Complete mentoring logs.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card rank-card">
+
+                    <span class="rank-tag">
+                        LD
+                    </span>
+
+                    <h3>
+                        Leadership
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Assist SUB.LD with questions.
+                        </li>
+
+                        <li>
+                            Provide second opinions.
+                        </li>
+
+                        <li>
+                            Assist with log-related situations.
+                        </li>
+
+                        <li>
+                            Help SUB.LD when @added.
+                        </li>
+
+                        <li>
+                            Support difficult situations.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card rank-card">
+
+                    <span class="rank-tag">
+                        AUX
+                    </span>
+
+                    <h3>
+                        Auxiliary
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Review questions and concerns.
+                        </li>
+
+                        <li>
+                            Finalise situations when required.
+                        </li>
+
+                        <li>
+                            Ensure staff are doing their jobs.
+                        </li>
+
+                        <li>
+                            Follow and enforce the chain of command.
+                        </li>
+
+                        <li>
+                            Help LD when @added.
+                        </li>
+
+                        <li>
+                            Manage support tickets.
+                        </li>
+
+                        <li>
+                            Review team logs.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card rank-card">
+
+                    <span class="rank-tag">
+                        ADM
+                    </span>
+
+                    <h3>
+                        Administration
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Help AUX when needed.
+                        </li>
+
+                        <li>
+                            Control and track team progress.
+                        </li>
+
+                        <li>
+                            Handle promotions and demotions.
+                        </li>
+
+                        <li>
+                            Authorise or deny transfers.
+                        </li>
+
+                        <li>
+                            Ensure good organisation.
+                        </li>
+
+                        <li>
+                            Review all team logs.
+                        </li>
+
+                        <li>
+                            Manage administration functions.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card rank-card">
+
+                    <span class="rank-tag">
+                        ADMINISTRATION RESPONSIBLE
+                    </span>
+
+                    <h3>
+                        Administration Responsible
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Handles management escalations.
+                        </li>
+
+                        <li>
+                            Reviews decisions involving
+                            team members.
+                        </li>
+
+                        <li>
+                            Provides overall support.
+                        </li>
+
+                        <li>
+                            Addresses reports and issues.
+                        </li>
+
+                        <li>
+                            Supports the wider team.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             COMMANDS
+        ================================================== -->
+
+        <section
+            id="page-commands"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    ⚡ Staff Commands
+                </small>
+
+                <h2>
+                    Commands
+                </h2>
+
+                <p>
+                    Commands available to staff. Always use
+                    commands responsibly and follow team
+                    regulations.
+                </p>
+
+            </div>
+
+
+            <div class="command-grid">
+
+
+                <div class="command-card">
+
+                    <span class="command-code">
+                        /nc
+                    </span>
+
+                    <h3>
+                        Noclip
+                    </h3>
+
+                    <p>
+                        Enables the noclip function where
+                        available.
+                    </p>
+
+                    <span class="command-rank">
+                        All ranks
+                    </span>
+
+                </div>
+
+
+                <div class="command-card">
+
+                    <span class="command-code">
+                        /walls
+                    </span>
+
+                    <h3>
+                        Walls
+                    </h3>
+
+                    <p>
+                        Enables the staff wall-related
+                        function where available.
+                    </p>
+
+                    <span class="command-rank">
+                        All ranks
+                    </span>
+
+                </div>
+
+
+                <div class="command-card">
+
+                    <span class="command-code">
+                        /ban
+                    </span>
+
+                    <h3>
+                        Ban Player
+                    </h3>
+
+                    <p>
+                        Bans a player according to the
+                        appropriate staff procedures.
+                    </p>
+
+                    <span class="command-rank">
+                        SUB.LD+
+                    </span>
+
+                </div>
+
+
+                <div class="command-card">
+
+                    <span class="command-code">
+                        /kick
+                    </span>
+
+                    <h3>
+                        Kick Player
+                    </h3>
+
+                    <p>
+                        Kicks a player from the city when
+                        appropriate.
+                    </p>
+
+                    <span class="command-rank">
+                        SUB.LD+
+                    </span>
+
+                </div>
+
+
+                <div class="command-card">
+
+                    <span class="command-code">
+                        /unban
+                    </span>
+
+                    <h3>
+                        Unban Player
+                    </h3>
+
+                    <p>
+                        Removes a ban when the appropriate
+                        authority has approved it.
+                    </p>
+
+                    <span class="command-rank">
+                        AUX+
+                    </span>
+
+                </div>
+
+
+                <div class="command-card">
+
+                    <span class="command-code">
+                        /help
+                    </span>
+
+                    <h3>
+                        Staff Help
+                    </h3>
+
+                    <p>
+                        Use the portal Help Centre when
+                        you need guidance.
+                    </p>
+
+                    <span class="command-rank">
+                        All staff
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="admin-warning">
+
+                ⚠️ Commands should never be abused.
+                If you are unsure whether an action is
+                appropriate, ask a higher-ranking member
+                before using it.
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             REGULATIONS
+        ================================================== -->
+
+        <section
+            id="page-regulations"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    📜 Team Standards
+                </small>
+
+                <h2>
+                    Regulations
+                </h2>
+
+                <p>
+                    These principles help keep the team
+                    professional, fair and enjoyable.
+                </p>
+
+            </div>
+
+
+            <div class="grid">
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Respect
+                    </h3>
+
+                    <p>
+                        Treat staff members and community
+                        members with respect. Do not use
+                        your rank to intimidate others.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Accurate Logging
+                    </h3>
+
+                    <p>
+                        Important actions should be recorded
+                        accurately. Never intentionally create
+                        misleading or false logs.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🔗
+                    </div>
+
+                    <h3>
+                        Chain of Command
+                    </h3>
+
+                    <p>
+                        Use the appropriate chain of command
+                        when a situation requires escalation.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🛡️
+                    </div>
+
+                    <h3>
+                        Responsibility
+                    </h3>
+
+                    <p>
+                        Staff powers exist to help the team
+                        and community. Never use them for
+                        personal benefit.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Ask When Unsure
+                    </h3>
+
+                    <p>
+                        Asking a question is better than
+                        making a decision you are not
+                        authorised or prepared to make.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🔒
+                    </div>
+
+                    <h3>
+                        Confidentiality
+                    </h3>
+
+                    <p>
+                        Do not unnecessarily share private
+                        staff information or sensitive
+                        situations with people who do not
+                        need access.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        ⚖️
+                    </div>
+
+                    <h3>
+                        Fairness
+                    </h3>
+
+                    <p>
+                        Apply staff procedures fairly.
+                        Personal friendships should not
+                        influence staff decisions.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🌟
+                    </div>
+
+                    <h3>
+                        Set an Example
+                    </h3>
+
+                    <p>
+                        Staff members represent the team.
+                        Lead by example and encourage
+                        positive behaviour.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LOGS
+        ================================================== -->
+
+        <section
+            id="page-logs"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    📋 Staff Records
+                </small>
+
+                <h2>
+                    My Logs
+                </h2>
+
+                <p>
+                    View the logs you have created through
+                    this portal.
+                </p>
+
+            </div>
+
+
+            <div
+                id="myLogsList"
+                class="log-list"
+            ></div>
+
+
+            <div
+                id="noLogs"
+                class="card"
+                style="margin-top:18px"
+            >
+
+                <div class="card-icon">
+                    📭
+                </div>
+
+                <h3>
+                    No logs yet
+                </h3>
+
+                <p>
+                    Logs created through the portal will
+                    appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MENTORING
+        ================================================== -->
+
+        <section
+            id="page-mentoring"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    🎓 SUB.LD+ Tool
+                </small>
+
+                <h2>
+                    Mentoring Log
+                </h2>
+
+                <p>
+                    Record mentoring sessions so the team
+                    can keep track of staff development
+                    and support.
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="section-title" style="margin-top:0">
+
+                    <div>
+
+                        <h2>
+                            Create Mentoring Log
+                        </h2>
+
+                        <p>
+                            Complete every field accurately.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            1. Your Name & ID
+                        </label>
+
+                        <input
+                            id="mentorName"
+                            class="input"
+                            placeholder="Your name & ID"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            2. Person You Mentored Name & ID
+                        </label>
+
+                        <input
+                            id="menteeName"
+                            class="input"
+                            placeholder="Their name & ID"
+                        >
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            3. What Team?
+                        </label>
+
+                        <div
+                            id="teamOptions"
+                            class="grid"
+                            style="margin-top:0"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            Mentoring Notes
+                        </label>
+
+                        <textarea
+                            id="mentorNotes"
+                            class="textarea"
+                            placeholder="What did you mentor them on?"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="full">
+
+                        <button
+                            class="primary-btn full-btn"
+                            onclick="submitMentoring()"
+                        >
+                            🎓 Submit Mentoring Log
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="mentoringMessage"
+                    class="message hidden"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SUPPORT
+        ================================================== -->
+
+        <section
+            id="page-support"
+            class="page"
+        >
+
+            <div class="support-hero">
+
+                <h2>
+                    🛟 Need Help?
+                </h2>
+
+                <p>
+                    If you have a question, are unsure about
+                    something, or need assistance from AUX
+                    or ADM, create a support ticket below.
+                </p>
+
+                <div class="support-status">
+
+                    <span class="status-dot"></span>
+
+                    Support team available
+
+                </div>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="field">
+
+                    <label>
+                        What do you need help with?
+                    </label>
+
+                    <select
+                        id="supportCategory"
+                        class="select"
+                    >
+
+                        <option>
+                            General Question
+                        </option>
+
+                        <option>
+                            Staff Situation
+                        </option>
+
+                        <option>
+                            Commands
+                        </option>
+
+                        <option>
+                            Logs
+                        </option>
+
+                        <option>
+                            Rank / Promotion
+                        </option>
+
+                        <option>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Explain your question
+                    </label>
+
+                    <textarea
+                        id="supportQuestion"
+                        class="textarea"
+                        placeholder="Tell the support team what you need help with..."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="createTicket()"
+                >
+                    🎫 Create Support Ticket
+                </button>
+
+
+                <div
+                    id="supportMessage"
+                    class="message hidden"
+                ></div>
+
+            </div>
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        My Support Requests
+                    </h2>
+
+                    <p>
+                        Your previously created tickets.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="myTickets"></div>
+
+        </section>
+
+
+        <!-- =================================================
+             ADMIN MENU
+        ================================================== -->
+
+        <section
+            id="page-admin"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    👑 ADM ONLY
+                </small>
+
+                <h2>
+                    Administration Menu
+                </h2>
+
+                <p>
+                    Restricted administration tools.
+                    Only ADM accounts can see this area.
+                </p>
+
+            </div>
+
+
+            <div class="admin-warning">
+
+                🔒 You are viewing the administration
+                area. Do not share administrator credentials
+                or generated access keys unnecessarily.
+
+            </div>
+
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🔑
+                    </div>
+
+                    <h3>
+                        Access Key Generator
+                    </h3>
+
+                    <p>
+                        Generate a new staff access key.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        style="margin-top:15px"
+                        onclick="generateAdminKey()"
+                    >
+                        Generate Key
+                    </button>
+
+                    <div
+                        id="adminGeneratedKey"
+                        class="generated-key hidden"
+                    ></div>
+
+                    <button
+                        id="adminCopyKey"
+                        class="secondary-btn full-btn hidden"
+                        style="margin-top:8px"
+                        onclick="copyAdminKey()"
+                    >
+                        📋 Copy Key
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Portal Statistics
+                    </h3>
+
+                    <div
+                        id="adminStats"
+                        style="margin-top:15px"
+                    ></div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🧹
+                    </div>
+
+                    <h3>
+                        Local Data
+                    </h3>
+
+                    <p>
+                        Clear locally stored tickets and
+                        logs from this browser.
+                    </p>
+
+                    <button
+                        class="danger-btn"
+                        style="margin-top:15px"
+                        onclick="clearLocalData()"
+                    >
+                        Clear Local Data
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TICKETS ADMIN
+        ================================================== -->
+
+        <section
+            id="page-tickets"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    🎫 AUX / ADM
+                </small>
+
+                <h2>
+                    Support Tickets
+                </h2>
+
+                <p>
+                    Review support requests and help staff
+                    members with their questions.
+                </p>
+
+            </div>
+
+
+            <div id="allTickets"></div>
+
+        </section>
+
+
+        <!-- =================================================
+             ALL LOGS
+        ================================================== -->
+
+        <section
+            id="page-allLogs"
+            class="page"
+        >
+
+            <div class="hero">
+
+                <small>
+                    🗃️ AUX / ADM
+                </small>
+
+                <h2>
+                    Team Logs
+                </h2>
+
+                <p>
+                    Review logs submitted through the portal.
+                </p>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Staff
+                            </th>
+
+                            <th>
+                                Details
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="allLogsTable"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="site-footer">
+
+            <strong>
+                Discord Team Staff Portal
+            </strong>
+
+            <br>
+
+            Built to help staff work together,
+            stay organised and support the community.
+
+            <br><br>
+
+            <strong>
+                Jayden
+            </strong>
+            —
+            For making the whole website and writing everything.
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+>
+
+    <strong id="toastTitle">
+        Notification
+    </strong>
+
+    <p id="toastText">
+        Done.
+    </p>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+/*
+   IMPORTANT:
+   Change this password before using the site.
+
+   This is NOT secure authentication because the password
+   exists in the browser source code.
+
+   For a real website, use a backend authentication system.
+*/
+
+const ADMIN_PASSWORD = "Discord1";
+
+
+/* =========================================================
+   DATA
+========================================================= */
+
+let accessKeys =
+    JSON.parse(
+        localStorage.getItem("discordTeamKeys") || "[]"
+    );
+
+let logs =
+    JSON.parse(
+        localStorage.getItem("discordTeamLogs") || "[]"
+    );
+
+let tickets =
+    JSON.parse(
+        localStorage.getItem("discordTeamTickets") || "[]"
+    );
+
+let currentUser =
+    JSON.parse(
+        sessionStorage.getItem("discordTeamUser") || "null"
+    );
+
+let selectedTeam = "";
+
+
+/* =========================================================
+   TEAM OPTIONS
+========================================================= */
+
+const teams = [
+
+    {
+        name: "Discord Team",
+        prefix: "⭐DC |"
+    },
+
+    {
+        name: "Parties Team",
+        prefix: "PRT | 🎉"
+    },
+
+    {
+        name: "Events Team",
+        prefix: "EVT | 🎪"
+    },
+
+    {
+        name: "Solomode Team",
+        prefix: "SM.JNR | 👻"
+    },
+
+    {
+        name: "Order Team",
+        prefix: "ORD | ⚔️"
+    },
+
+    {
+        name: "Recruitment Team",
+        prefix: "REC | 🦆"
+    },
+
+    {
+        name: "Roleplay Team",
+        prefix: "RP | 🚀"
+    },
+
+    {
+        name: "Calls Team",
+        prefix: "CALLS | 📞"
+    },
+
+    {
+        name: "Gang War Team",
+        prefix: "GW | 🔫"
+    },
+
+    {
+        name: "Gangs Team",
+        prefix: "GANGS | 🎭"
+    },
+
+    {
+        name: "Actions Team",
+        prefix: "ACT | ⚡"
+    },
+
+    {
+        name: "Legal Team",
+        prefix: "Legal | 🔰"
+    }
+
+];
+
+
+/* =========================================================
+   SAVE DATA
+========================================================= */
+
+function saveData() {
+
+    localStorage.setItem(
+        "discordTeamKeys",
+        JSON.stringify(accessKeys)
+    );
+
+    localStorage.setItem(
+        "discordTeamLogs",
+        JSON.stringify(logs)
+    );
+
+    localStorage.setItem(
+        "discordTeamTickets",
+        JSON.stringify(tickets)
+    );
+
+}
+
+
+/* =========================================================
+   PAGE TITLES
+========================================================= */
+
+const pageInfo = {
+
+    dashboard: [
+        "Dashboard",
+        "Your Discord Team staff home."
+    ],
+
+    announcements: [
+        "Announcements",
+        "Important team information."
+    ],
+
+    faq: [
+        "FAQ & Help",
+        "Find answers and useful information."
+    ],
+
+    ranks: [
+        "Ranks",
+        "Understand the staff rank structure."
+    ],
+
+    commands: [
+        "Commands",
+        "Staff commands and permissions."
+    ],
+
+    regulations: [
+        "Regulations",
+        "Standards for staff members."
+    ],
+
+    logs: [
+        "My Logs",
+        "Your submitted staff records."
+    ],
+
+    mentoring: [
+        "Mentoring Log",
+        "Record staff mentoring sessions."
+    ],
+
+    support: [
+        "Need Help?",
+        "Get assistance from AUX or ADM."
+    ],
+
+    admin: [
+        "Admin Menu",
+        "Restricted administration tools."
+    ],
+
+    tickets: [
+        "Support Tickets",
+        "Manage staff support requests."
+    ],
+
+    allLogs: [
+        "Team Logs",
+        "Review team records."
+    ]
+
+};
+
+
+/* =========================================================
+   ACCESS
+========================================================= */
+
+function unlockWebsite() {
+
+    const name =
+        document
+            .getElementById("playerName")
+            .value
+            .trim();
+
+    const rank =
+        document
+            .getElementById("rankSelect")
+            .value;
+
+    const key =
+        document
+            .getElementById("accessKey")
+            .value
+            .trim()
+            .toUpperCase();
+
+
+    if (!name) {
+
+        showMessage(
+            "accessMessage",
+            "Please enter your name.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!rank) {
+
+        showMessage(
+            "accessMessage",
+            "Please select your rank.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!accessKeys.includes(key)) {
+
+        showMessage(
+            "accessMessage",
+            "Invalid access key. Please check your key and try again.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    currentUser = {
+
+        name: name,
+
+        rank: rank,
+
+        key: key,
+
+        loginTime: new Date().toISOString()
+
+    };
+
+
+    sessionStorage.setItem(
+        "discordTeamUser",
+        JSON.stringify(currentUser)
+    );
+
+
+    showMessage(
+        "accessMessage",
+        "Access accepted! Opening your staff portal...",
+        "success"
+    );
+
+
+    setTimeout(
+        function() {
+
+            openApplication();
+
+        },
+        1200
+    );
+
+}
+
+
+/* =========================================================
+   OPEN APPLICATION
+========================================================= */
+
+function openApplication() {
+
+    document
+        .getElementById("accessScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminLoginScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminGeneratorScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("application")
+        .classList.remove("hidden");
+
+
+    setupUserInterface();
+
+    navigate("dashboard");
+
+}
+
+
+/* =========================================================
+   USER INTERFACE
+========================================================= */
+
+function setupUserInterface() {
+
+    if (!currentUser) {
+        return;
+    }
+
+
+    let displayRank =
+        currentUser.rank === "MEMBER"
+            ? "DC"
+            : currentUser.rank;
+
+
+    document
+        .getElementById("sidebarRank")
+        .textContent =
+            displayRank +
+            " • " +
+            currentUser.name;
+
+
+    document
+        .getElementById("dashboardRank")
+        .textContent =
+            displayRank;
+
+
+    document
+        .getElementById("welcomeTitle")
+        .textContent =
+            "Welcome, " +
+            currentUser.name +
+            "!";
+
+
+    document
+        .getElementById("welcomeDescription")
+        .textContent =
+            "You are signed in as " +
+            displayRank +
+            ". Use the portal to find information, "
+            +
+            "complete staff tasks and get help when you need it.";
+
+
+    /*
+       SUB.LD, LD, AUX and ADM
+       get mentoring.
+    */
+
+    const mentoringNav =
+        document
+            .getElementById("mentoringNav");
+
+
+    if (
+        ["SUB.LD","LD","AUX","ADM"]
+            .includes(currentUser.rank)
+    ) {
+
+        mentoringNav.classList.remove("hidden");
+
+    } else {
+
+        mentoringNav.classList.add("hidden");
+
+    }
+
+
+    /*
+       AUX and ADM get support management.
+       ADM gets administration.
+    */
+
+    const adminNavigation =
+        document
+            .getElementById("adminNavigation");
+
+
+    if (
+        currentUser.rank === "ADM"
+    ) {
+
+        adminNavigation.classList.remove("hidden");
+
+    } else {
+
+        adminNavigation.classList.add("hidden");
+
+    }
+
+
+    updateDashboard();
+
+    renderTeamOptions();
+
+    updateSupportBadges();
+
+}
+
+
+/* =========================================================
+   NAVIGATION PERMISSIONS
+========================================================= */
+
+function canAccessPage(page) {
+
+    if (
+        page === "mentoring"
+    ) {
+
+        return [
+            "SUB.LD",
+            "LD",
+            "AUX",
+            "ADM"
+        ].includes(
+            currentUser.rank
+        );
+
+    }
+
+
+    if (
+        page === "tickets" ||
+        page === "allLogs"
+    ) {
+
+        return [
+            "AUX",
+            "ADM"
+        ].includes(
+            currentUser.rank
+        );
+
+    }
+
+
+    if (
+        page === "admin"
+    ) {
+
+        return currentUser.rank === "ADM";
+
+    }
+
+
+    return true;
+
+}
+
+
+/* =========================================================
+   NAVIGATE
+========================================================= */
+
+function navigate(page) {
+
+    if (!currentUser) {
+        return;
+    }
+
+
+    if (!canAccessPage(page)) {
+
+        showToast(
+            "Access Restricted",
+            "You do not have permission to open this area."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .querySelectorAll(".page")
+        .forEach(
+            function(section) {
+
+                section.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    const target =
+        document
+            .getElementById(
+                "page-" + page
+            );
+
+
+    if (!target) {
+        return;
+    }
+
+
+    target.classList.add("active");
+
+
+    document
+        .querySelectorAll(".nav-btn[data-page]")
+        .forEach(
+            function(button) {
+
+                button.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    const nav =
+        document
+            .querySelector(
+                '.nav-btn[data-page="' +
+                page +
+                '"]'
+            );
+
+
+    if (nav) {
+
+        nav.classList.add(
+            "active"
+        );
+
+    }
+
+
+    if (pageInfo[page]) {
+
+        document
+            .getElementById("topbarTitle")
+            .textContent =
+                pageInfo[page][0];
+
+
+        document
+            .getElementById("topbarSubtitle")
+            .textContent =
+                pageInfo[page][1];
+
+    }
+
+
+    if (page === "logs") {
+        renderMyLogs();
+    }
+
+
+    if (page === "support") {
+        renderMyTickets();
+    }
+
+
+    if (page === "tickets") {
+        renderAllTickets();
+    }
+
+
+    if (page === "allLogs") {
+        renderAllLogs();
+    }
+
+
+    if (page === "admin") {
+        renderAdminStats();
+    }
+
+
+    document
+        .getElementById("sidebar")
+        .classList.remove(
+            "mobile-open"
+        );
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+function toggleSidebar() {
+
+    document
+        .getElementById("sidebar")
+        .classList.toggle(
+            "mobile-open"
+        );
+
+}
+
+
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
+
+function openAdminLogin() {
+
+    document
+        .getElementById("accessScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminLoginScreen")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("adminPassword")
+        .focus();
+
+}
+
+
+function backToAccess() {
+
+    document
+        .getElementById("adminLoginScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminGeneratorScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("accessScreen")
+        .classList.remove("hidden");
+
+}
+
+
+function adminLogin() {
+
+    const password =
+        document
+            .getElementById("adminPassword")
+            .value;
+
+
+    if (
+        password !== ADMIN_PASSWORD
+    ) {
+
+        showMessage(
+            "adminLoginMessage",
+            "Incorrect administrator password.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("adminPassword")
+        .value = "";
+
+
+    document
+        .getElementById("adminLoginScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminGeneratorScreen")
+        .classList.remove("hidden");
+
+
+    showToast(
+        "Administration",
+        "Administrator access granted."
+    );
+
+}
+
+
+/* =========================================================
+   ADMIN KEY GENERATION
+========================================================= */
+
+function randomCharacters(length) {
+
+    const characters =
+        "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    let result = "";
+
+
+    for (
+        let i = 0;
+        i < length;
+        i++
+    ) {
+
+        result +=
+            characters[
+                Math.floor(
+                    Math.random() *
+                    characters.length
+                )
+            ];
+
+    }
+
+
+    return result;
+
+}
+
+
+function createNewKey() {
+
+    const key =
+        "DISCORD-" +
+        randomCharacters(13) +
+        "-" +
+        randomCharacters(10) +
+        "-" +
+        randomCharacters(10);
+
+
+    accessKeys.push(key);
+
+    saveData();
+
+    return key;
+
+}
+
+
+function generateKey() {
+
+    const key =
+        createNewKey();
+
+
+    document
+        .getElementById("generatedKey")
+        .textContent = key;
+
+
+    showMessage(
+        "keyMessage",
+        "New access key generated successfully.",
+        "success"
+    );
+
+}
+
+
+function generateAdminKey() {
+
+    const key =
+        createNewKey();
+
+
+    const element =
+        document
+            .getElementById("adminGeneratedKey");
+
+
+    element.textContent = key;
+
+    element.classList.remove(
+        "hidden"
+    );
+
+
+    document
+        .getElementById("adminCopyKey")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    showToast(
+        "Key Generated",
+        "A new staff access key has been created."
+    );
+
+}
+
+
+function copyKey() {
+
+    const key =
+        document
+            .getElementById("generatedKey")
+            .textContent;
+
+
+    if (
+        key ===
+        "No key generated yet."
+    ) {
+
+        showMessage(
+            "keyMessage",
+            "Generate a key first.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    navigator.clipboard
+        .writeText(key)
+        .then(
+            function() {
+
+                showMessage(
+                    "keyMessage",
+                    "Key copied to clipboard.",
+                    "success"
+                );
+
+            }
+        );
+
+}
+
+
+function copyAdminKey() {
+
+    const key =
+        document
+            .getElementById("adminGeneratedKey")
+            .textContent;
+
+
+    navigator.clipboard
+        .writeText(key)
+        .then(
+            function() {
+
+                showToast(
+                    "Copied",
+                    "The access key was copied."
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   ADMIN EXIT
+========================================================= */
+
+function exitAdmin() {
+
+    document
+        .getElementById("adminGeneratorScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("accessScreen")
+        .classList.remove("hidden");
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout() {
+
+    sessionStorage.removeItem(
+        "discordTeamUser"
+    );
+
+    currentUser = null;
+
+
+    document
+        .getElementById("application")
+        .classList.add("hidden");
+
+    document
+        .getElementById("accessScreen")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("playerName")
+        .value = "";
+
+    document
+        .getElementById("rankSelect")
+        .value = "";
+
+    document
+        .getElementById("accessKey")
+        .value = "";
+
+
+    showToast(
+        "Logged Out",
+        "You have safely left the staff portal."
+    );
+
+}
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+function toggleFAQ(button) {
+
+    const item =
+        button.parentElement;
+
+
+    const wasOpen =
+        item.classList.contains(
+            "open"
+        );
+
+
+    document
+        .querySelectorAll(".faq-item")
+        .forEach(
+            function(other) {
+
+                other.classList.remove(
+                    "open"
+                );
+
+                const symbol =
+                    other
+                        .querySelector(
+                            ".faq-question span:last-child"
+                        );
+
+                if (symbol) {
+                    symbol.textContent = "+";
+                }
+
+            }
+        );
+
+
+    if (!wasOpen) {
+
+        item.classList.add(
+            "open"
+        );
+
+        const symbol =
+            button
+                .querySelector(
+                    "span:last-child"
+                );
+
+        symbol.textContent = "−";
+
+    }
+
+}
+
+
+function searchFAQ() {
+
+    const query =
+        document
+            .getElementById("faqSearch")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    document
+        .querySelectorAll(".faq-item")
+        .forEach(
+            function(item) {
+
+                const text =
+                    item.textContent
+                        .toLowerCase();
+
+
+                item.style.display =
+                    text.includes(query)
+                        ? ""
+                        : "none";
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   MENTORING TEAM OPTIONS
+========================================================= */
+
+function renderTeamOptions() {
+
+    const container =
+        document
+            .getElementById("teamOptions");
+
+
+    if (!container) {
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    teams.forEach(
+        function(team) {
+
+            const option =
+                document.createElement("button");
+
+
+            option.type = "button";
+
+            option.className =
+                "team-option";
+
+
+            option.textContent =
+                team.prefix +
+                " " +
+                team.name;
+
+
+            option.onclick =
+                function() {
+
+                    selectedTeam =
+                        team.name;
+
+
+                    document
+                        .querySelectorAll(".team-option")
+                        .forEach(
+                            function(button) {
+
+                                button.classList.remove(
+                                    "selected"
+                                );
+
+                            }
+                        );
+
+
+                    option.classList.add(
+                        "selected"
+                    );
+
+                };
+
+
+            container.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   MENTORING SUBMISSION
+========================================================= */
+
+function submitMentoring() {
+
+    if (
+        ![
+            "SUB.LD",
+            "LD",
+            "AUX",
+            "ADM"
+        ].includes(
+            currentUser.rank
+        )
+    ) {
+
+        showToast(
+            "Access Restricted",
+            "Only SUB.LD and higher can create mentoring logs."
+        );
+
+        return;
+
+    }
+
+
+    const mentor =
+        document
+            .getElementById("mentorName")
+            .value
+            .trim();
+
+
+    const mentee =
+        document
+            .getElementById("menteeName")
+            .value
+            .trim();
+
+
+    const notes =
+        document
+            .getElementById("mentorNotes")
+            .value
+            .trim();
+
+
+    if (!mentor) {
+
+        showMessage(
+            "mentoringMessage",
+            "Please enter your name and ID.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!mentee) {
+
+        showMessage(
+            "mentoringMessage",
+            "Please enter the person you mentored.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!selectedTeam) {
+
+        showMessage(
+            "mentoringMessage",
+            "Please select the team.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!notes) {
+
+        showMessage(
+            "mentoringMessage",
+            "Please add mentoring notes.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const team =
+        teams.find(
+            function(item) {
+
+                return item.name === selectedTeam;
+
+            }
+        );
+
+
+    const log = {
+
+        id:
+            Date.now(),
+
+        type:
+            "Mentoring",
+
+        staff:
+            currentUser.name,
+
+        rank:
+            currentUser.rank,
+
+        details:
+            "Mentored " +
+            mentee +
+            " | " +
+            team.prefix +
+            " " +
+            mentee +
+            " | " +
+            notes,
+
+        created:
+            new Date().toISOString()
+
+    };
+
+
+    logs.unshift(log);
+
+    saveData();
+
+
+    document
+        .getElementById("mentorName")
+        .value = "";
+
+    document
+        .getElementById("menteeName")
+        .value = "";
+
+    document
+        .getElementById("mentorNotes")
+        .value = "";
+
+
+    selectedTeam = "";
+
+
+    document
+        .querySelectorAll(".team-option")
+        .forEach(
+            function(button) {
+
+                button.classList.remove(
+                    "selected"
+                );
+
+            }
+        );
+
+
+    showMessage(
+        "mentoringMessage",
+        "Mentoring log submitted successfully.",
+        "success"
+    );
+
+
+    showToast(
+        "Mentoring Saved",
+        "Your mentoring log has been recorded."
+    );
+
+
+    updateDashboard();
+
+}
+
+
+/* =========================================================
+   MY LOGS
+========================================================= */
+
+function renderMyLogs() {
+
+    const container =
+        document
+            .getElementById("myLogsList");
+
+
+    const empty =
+        document
+            .getElementById("noLogs");
+
+
+    const mine =
+        logs.filter(
+            function(log) {
+
+                return log.staff ===
+                    currentUser.name;
+
+            }
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (mine.length === 0) {
+
+        empty.classList.remove(
+            "hidden"
+        );
+
+        return;
+
+    }
+
+
+    empty.classList.add(
+        "hidden"
+    );
+
+
+    mine.forEach(
+        function(log) {
+
+            const entry =
+                document.createElement("div");
+
+
+            entry.className =
+                "log-entry";
+
+
+            entry.innerHTML =
+
+                '<div class="log-icon">📋</div>' +
+
+                '<div>' +
+
+                    '<h4>' +
+                        escapeHTML(log.type) +
+                    '</h4>' +
+
+                    '<p>' +
+                        escapeHTML(log.details) +
+                    '</p>' +
+
+                '</div>' +
+
+                '<div class="log-time">' +
+                    formatDate(log.created) +
+                '</div>';
+
+
+            container.appendChild(
+                entry
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ALL LOGS
+========================================================= */
+
+function renderAllLogs() {
+
+    const table =
+        document
+            .getElementById("allLogsTable");
+
+
+    table.innerHTML = "";
+
+
+    if (logs.length === 0) {
+
+        table.innerHTML =
+            '<tr>' +
+                '<td colspan="4">' +
+                    'No logs have been submitted yet.' +
+                '</td>' +
+            '</tr>';
+
+        return;
+
+    }
+
+
+    logs.forEach(
+        function(log) {
+
+            const row =
+                document.createElement("tr");
+
+
+            row.innerHTML =
+
+                '<td>' +
+                    escapeHTML(log.type) +
+                '</td>' +
+
+                '<td>' +
+                    escapeHTML(log.staff) +
+                    ' (' +
+                    escapeHTML(log.rank) +
+                    ')' +
+                '</td>' +
+
+                '<td>' +
+                    escapeHTML(log.details) +
+                '</td>' +
+
+                '<td>' +
+                    formatDate(log.created) +
+                '</td>';
+
+
+            table.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   SUPPORT TICKETS
+========================================================= */
+
+function createTicket() {
+
+    const category =
+        document
+            .getElementById("supportCategory")
+            .value;
+
+
+    const question =
+        document
+            .getElementById("supportQuestion")
+            .value
+            .trim();
+
+
+    if (!question) {
+
+        showMessage(
+            "supportMessage",
+            "Please explain what you need help with.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const ticket = {
+
+        id:
+            Date.now(),
+
+        number:
+            "DT-" +
+            Math.floor(
+                1000 +
+                Math.random() *
+                9000
+            ),
+
+        user:
+            currentUser.name,
+
+        rank:
+            currentUser.rank,
+
+        category:
+            category,
+
+        question:
+            question,
+
+        status:
+            "Open",
+
+        created:
+            new Date().toISOString(),
+
+        messages: [
+
+            {
+
+                sender:
+                    currentUser.name,
+
+                text:
+                    question,
+
+                time:
+                    new Date().toISOString()
+
+            }
+
+        ]
+
+    };
+
+
+    tickets.unshift(
+        ticket
+    );
+
+
+    saveData();
+
+
+    document
+        .getElementById("supportQuestion")
+        .value = "";
+
+
+    showMessage(
+        "supportMessage",
+        "Your support ticket has been created. AUX or ADM can now review it.",
+        "success"
+    );
+
+
+    showToast(
+        "Ticket Created",
+        "Support has received your request."
+    );
+
+
+    renderMyTickets();
+
+    updateSupportBadges();
+
+    updateDashboard();
+
+}
+
+
+/* =========================================================
+   MY TICKETS
+========================================================= */
+
+function renderMyTickets() {
+
+    const container =
+        document
+            .getElementById("myTickets");
+
+
+    const mine =
+        tickets.filter(
+            function(ticket) {
+
+                return ticket.user ===
+                    currentUser.name;
+
+            }
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (mine.length === 0) {
+
+        container.innerHTML =
+            '<div class="card" style="margin-top:15px">' +
+
+                '<div class="card-icon">🎫</div>' +
+
+                '<h3>No support tickets</h3>' +
+
+                '<p>You have not created any support requests yet.</p>' +
+
+            '</div>';
+
+        return;
+
+    }
+
+
+    mine.forEach(
+        function(ticket) {
+
+            const card =
+                document.createElement("div");
+
+
+            card.className =
+                "ticket-card";
+
+
+            card.innerHTML =
+
+                '<div class="ticket-head">' +
+
+                    '<strong>' +
+                        escapeHTML(ticket.number) +
+                        ' • ' +
+                        escapeHTML(ticket.category) +
+                    '</strong>' +
+
+                    '<span class="ticket-status">' +
+                        escapeHTML(ticket.status) +
+                    '</span>' +
+
+                '</div>' +
+
+                '<p>' +
+                    escapeHTML(ticket.question) +
+                '</p>' +
+
+                '<p>' +
+                    formatDate(ticket.created) +
+                '</p>';
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ADMIN TICKETS
+========================================================= */
+
+function renderAllTickets() {
+
+    const container =
+        document
+            .getElementById("allTickets");
+
+
+    container.innerHTML = "";
+
+
+    if (tickets.length === 0) {
+
+        container.innerHTML =
+            '<div class="card" style="margin-top:18px">' +
+
+                '<div class="card-icon">🎫</div>' +
+
+                '<h3>No tickets</h3>' +
+
+                '<p>There are currently no support requests.</p>' +
+
+            '</div>';
+
+        return;
+
+    }
+
+
+    tickets.forEach(
+        function(ticket) {
+
+            const card =
+                document.createElement("div");
+
+
+            card.className =
+                "ticket-card";
+
+
+            card.innerHTML =
+
+                '<div class="ticket-head">' +
+
+                    '<strong>' +
+
+                        escapeHTML(ticket.number) +
+
+                        ' • ' +
+
+                        escapeHTML(ticket.user) +
+
+                    '</strong>' +
+
+                    '<span class="ticket-status">' +
+                        escapeHTML(ticket.status) +
+                    '</span>' +
+
+                '</div>' +
+
+                '<p>' +
+
+                    '<strong>Rank:</strong> ' +
+
+                    escapeHTML(ticket.rank) +
+
+                    '<br>' +
+
+                    '<strong>Category:</strong> ' +
+
+                    escapeHTML(ticket.category) +
+
+                '</p>' +
+
+                '<p>' +
+
+                    escapeHTML(ticket.question) +
+
+                '</p>' +
+
+                '<div style="display:flex;gap:8px;margin-top:12px">' +
+
+                    '<button ' +
+
+                        'class="primary-btn" ' +
+
+                        'onclick="claimTicket(' +
+                            ticket.id +
+                        ')"' +
+
+                    '>' +
+
+                        '👋 Join / Claim' +
+
+                    '</button>' +
+
+                    '<button ' +
+
+                        'class="secondary-btn" ' +
+
+                        'onclick="closeTicket(' +
+                            ticket.id +
+                        ')"' +
+
+                    '>' +
+
+                        '✓ Close' +
+
+                    '</button>' +
+
+                '</div>';
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CLAIM TICKET
+========================================================= */
+
+function claimTicket(id) {
+
+    const ticket =
+        tickets.find(
+            function(item) {
+
+                return item.id === id;
+
+            }
+        );
+
+
+    if (!ticket) {
+        return;
+    }
+
+
+    ticket.status =
+        "Being helped by " +
+        currentUser.name;
+
+
+    ticket.messages.push({
+
+        sender:
+            currentUser.name,
+
+        text:
+            "Hi! I'm joining your support ticket and will help you with your question.",
+
+        time:
+            new Date().toISOString()
+
+    });
+
+
+    saveData();
+
+    renderAllTickets();
+
+    updateSupportBadges();
+
+
+    showToast(
+        "Ticket Joined",
+        "You have joined the support request."
+    );
+
+}
+
+
+/* =========================================================
+   CLOSE TICKET
+========================================================= */
+
+function closeTicket(id) {
+
+    const ticket =
+        tickets.find(
+            function(item) {
+
+                return item.id === id;
+
+            }
+        );
+
+
+    if (!ticket) {
+        return;
+    }
+
+
+    ticket.status =
+        "Closed by " +
+        currentUser.name;
+
+
+    ticket.messages.push({
+
+        sender:
+            currentUser.name,
+
+        text:
+            "This support ticket has been closed.",
+
+        time:
+            new Date().toISOString()
+
+    });
+
+
+    saveData();
+
+    renderAllTickets();
+
+    updateSupportBadges();
+
+
+    showToast(
+        "Ticket Closed",
+        "The support ticket has been closed."
+    );
+
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+function updateSupportBadges() {
+
+    if (!currentUser) {
+        return;
+    }
+
+
+    const openTickets =
+        tickets.filter(
+            function(ticket) {
+
+                return ticket.status === "Open";
+
+            }
+        ).length;
+
+
+    const ticketBadge =
+        document
+            .getElementById("ticketBadge");
+
+
+    const supportBadge =
+        document
+            .getElementById("supportBadge");
+
+
+    if (
+        currentUser.rank === "AUX" ||
+        currentUser.rank === "ADM"
+    ) {
+
+        if (openTickets > 0) {
+
+            ticketBadge.textContent =
+                openTickets;
+
+            ticketBadge.classList.remove(
+                "hidden"
+            );
+
+        } else {
+
+            ticketBadge.classList.add(
+                "hidden"
+            );
+
+        }
+
+    }
+
+
+    const myOpenTickets =
+        tickets.filter(
+            function(ticket) {
+
+                return (
+                    ticket.user === currentUser.name &&
+                    ticket.status !== "Closed"
+                );
+
+            }
+        ).length;
+
+
+    if (myOpenTickets > 0) {
+
+        supportBadge.textContent =
+            myOpenTickets;
+
+        supportBadge.classList.remove(
+            "hidden"
+        );
+
+    } else {
+
+        supportBadge.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function updateDashboard() {
+
+    if (!currentUser) {
+        return;
+    }
+
+
+    const myLogs =
+        logs.filter(
+            function(log) {
+
+                return log.staff ===
+                    currentUser.name;
+
+            }
+        ).length;
+
+
+    const myTickets =
+        tickets.filter(
+            function(ticket) {
+
+                return ticket.user ===
+                    currentUser.name;
+
+            }
+        ).length;
+
+
+    document
+        .getElementById("dashboardLogs")
+        .textContent =
+            myLogs;
+
+
+    document
+        .getElementById("dashboardTickets")
+        .textContent =
+            myTickets;
+
+}
+
+
+/* =========================================================
+   ADMIN STATISTICS
+========================================================= */
+
+function renderAdminStats() {
+
+    const container =
+        document
+            .getElementById("adminStats");
+
+
+    const openTickets =
+        tickets.filter(
+            function(ticket) {
+
+                return ticket.status === "Open";
+
+            }
+        ).length;
+
+
+    container.innerHTML =
+
+        '<div style="color:#929aa7;line-height:2;font-size:13px">' +
+
+            '🔑 Access keys: ' +
+            '<strong style="color:#ffd43b">' +
+                accessKeys.length +
+            '</strong><br>' +
+
+            '📋 Total logs: ' +
+            '<strong style="color:#ffd43b">' +
+                logs.length +
+            '</strong><br>' +
+
+            '🎫 Total tickets: ' +
+            '<strong style="color:#ffd43b">' +
+                tickets.length +
+            '</strong><br>' +
+
+            '🟢 Open tickets: ' +
+            '<strong style="color:#4ade80">' +
+                openTickets +
+            '</strong>' +
+
+        '</div>';
+
+}
+
+
+/* =========================================================
+   CLEAR LOCAL DATA
+========================================================= */
+
+function clearLocalData() {
+
+    if (
+        !confirm(
+            "Are you sure you want to clear local logs and tickets? This cannot be undone."
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    logs = [];
+
+    tickets = [];
+
+    saveData();
+
+
+    renderAdminStats();
+
+    updateDashboard();
+
+    updateSupportBadges();
+
+
+    showToast(
+        "Data Cleared",
+        "Local logs and tickets have been cleared."
+    );
+
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+function showMessage(
+    id,
+    text,
+    type
+) {
+
+    const element =
+        document
+            .getElementById(id);
+
+
+    if (!element) {
+        return;
+    }
+
+
+    element.textContent =
+        text;
+
+
+    element.className =
+        "message " +
+        type;
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(
+    title,
+    text
+) {
+
+    const toast =
+        document
+            .getElementById("toast");
+
+
+    document
+        .getElementById("toastTitle")
+        .textContent =
+            title;
+
+
+    document
+        .getElementById("toastText")
+        .textContent =
+            text;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function() {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3200
+        );
+
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+function formatDate(date) {
+
+    try {
+
+        return new Date(date)
+            .toLocaleString(
+                undefined,
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                }
+            );
+
+    } catch {
+
+        return date;
+
+    }
+
+}
+
+
+/* =========================================================
+   SECURITY HELPER
+========================================================= */
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================================
+   STARTUP
+========================================================= */
+
+function initialise() {
+
+    /*
+       If a user was already signed in during this browser
+       session, restore their portal.
+    */
+
+    if (currentUser) {
+
+        openApplication();
+
+    }
+
+}
+
+
+/* =========================================================
+   ENTER KEY SUPPORT
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter" &&
+            document.activeElement &&
+            document.activeElement.id === "accessKey"
+        ) {
+
+            unlockWebsite();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   RUN
+========================================================= */
+
+initialise();
+
+</script>
+
+</body>
+</html>
